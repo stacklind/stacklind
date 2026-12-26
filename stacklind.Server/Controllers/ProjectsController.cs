@@ -1,8 +1,8 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using stacklind.Server.Models;
 using stacklind.Server.Data;
+using System.Text.RegularExpressions;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -16,20 +16,33 @@ public class ProjectsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<Project>>> GetProjects()    
+    public async Task<ActionResult<List<Project>>> GetProjects()
     {
         return await _db.Projects.ToListAsync();
+    }
+
+    // New: get single project by url name
+    [HttpGet("{urlName}")]
+    public async Task<ActionResult<Project>> GetProjectByUrlName(string urlName)
+    {
+        var project = await _db.Projects.FirstOrDefaultAsync(p => p.UrlName == urlName);
+        if (project == null) return NotFound();
+        return project;
     }
 
     [HttpPost]
     public async Task<ActionResult<Project>> CreateProject(Project project)
     {
+        var baseName = project.UrlName.Trim();
+
+        project.UrlName = baseName;
+
         _db.Projects.Add(project);
         await _db.SaveChangesAsync();
 
         return CreatedAtAction(
-            nameof(GetProjects),
-            new { id = project.Id },
+            nameof(GetProjectByUrlName),
+            new { urlName = project.UrlName },
             project);
     }
 }

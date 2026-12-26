@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import Project from './Project.jsx'
+import Project from '../components/Project.jsx'
 
 function ProjectsPage() {
   const [projects, setProjects] = useState([])
@@ -7,18 +7,27 @@ function ProjectsPage() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    setLoading(true)
-    fetch('/api/Projects')
-      .then(response => {
+    const controller = new AbortController()
+    const signal = controller.signal
+
+    async function load() {
+      try {
+        const response = await fetch('/api/projects', { signal })
         if (!response.ok) throw new Error(response.statusText)
-        return response.json()
-      })
-      .then(data => {
+        const data = await response.json()
         setProjects(data)
         setError(null)
-      })
-      .catch(err => setError(err.message || 'Failed to load projects'))
-      .finally(() => setLoading(false))
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          setError(err.message || 'Failed to load projects')
+        }
+      } finally {
+        if (!signal.aborted) setLoading(false)
+      }
+    }
+
+    load()
+    return () => controller.abort()
   }, [])
 
   if (loading) return <div>Loading projects...</div>
