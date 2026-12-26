@@ -58,12 +58,7 @@ The HTTPS launch profile starts Vite through the ASP.NET Core SPA proxy. Open [S
 ## Add your first content
 
 - **Blog** — [Sign in](https://localhost:51383/login) with the admin credentials you set above. Open [New post](https://localhost:51383/blog/new), publish a Markdown post, then check the [blog](https://localhost:51383/blog).
-- **Projects** — Open [Swagger UI](https://localhost:7087/swagger) in development and use `POST /api/projects` to add a project. Check the [portfolio](https://localhost:51383/projects) to see it.
-
-> [!WARNING]
-> Anyone can currently create a project with `POST /api/projects`. Before exposing the API publicly, add `using Microsoft.AspNetCore.Authorization;` to [ProjectsController.cs](stacklind.Server/Controllers/ProjectsController.cs) and place `[Authorize]` on `CreateProject` only. Both `GET` endpoints will remain public.
->
-> After that change, sign in through `POST /api/auth/login` and send the returned JWT in the `Authorization: Bearer <token>` header when creating a project. Verify that requests without a token return `401 Unauthorized`.
+- **Projects** — Use an API client to send your admin credentials to `POST /api/auth/login`. Include the returned JWT in the `Authorization: Bearer <token>` header when calling `POST /api/projects`. You can view the new project in the public [portfolio](https://localhost:51383/projects).
 
 ## Client development
 
