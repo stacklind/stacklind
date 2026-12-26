@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using stacklind.Server.Models;
 using stacklind.Server.Data;
-using System.Text.RegularExpressions;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -31,6 +31,7 @@ public class ProjectsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<ActionResult<Project>> CreateProject(Project project)
     {
         var baseName = project.UrlName.Trim();

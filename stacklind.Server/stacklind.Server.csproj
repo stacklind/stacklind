@@ -7,6 +7,7 @@
     <SpaRoot>..\stacklind.client</SpaRoot>
     <SpaProxyLaunchCommand>npm run dev</SpaProxyLaunchCommand>
     <SpaProxyServerUrl>https://localhost:51383</SpaProxyServerUrl>
+    <UserSecretsId>266d1b3f-5953-4e07-926e-6f6d0f4866d3</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
